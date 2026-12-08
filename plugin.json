@@ -1,0 +1,28 @@
+{
+  "name": "Springz",
+  "manufacturer": "GreasyCratez",
+  "version": "1.4.0",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "GcSt",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Reverb",
+  "shortName": "Springz",
+  "knobs": [
+    { "parameter": 2, "label": "Decay" },
+    { "parameter": 3, "label": "Tension" },
+    { "parameter": 1, "label": "Mix" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 10, "label": "Dwell" },
+    { "parameter": 5, "label": "Shake" },
+    { "parameter": 6, "label": "Tank" }
+  ],
+  "file32": "VST/springz-arm32.so",
+  "file64": "VST/springz-arm64.so",
+  "description": "Physically modelled spring reverb in the spirit of the classic standalone reverb units and amp reverbs: eight tanks, dwell and tone, shake to crash the springs, filter, LFO, envelope and mod matrix, plus a BENT page of physical spring abuse (kick, rattle, finger, pull, howl, scrape). Formerly Spring Tank.",
+  "author": "GreasyCratez",
+  "url": "",
+  "license": "MIT"
+}

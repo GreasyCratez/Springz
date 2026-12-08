@@ -1,0 +1,19 @@
+{
+  "kit": { "theme": "amber" },
+  "qlinkGroups": "columns",
+  "pages": [
+    {
+      "name": "TANK",
+      "controls": [
+        { "param": "Dwell",    "widget": "knob" },
+        { "param": "Decay",    "widget": "knob" },
+        { "param": "Tone",     "widget": "knob" },
+        { "param": "Mix",      "widget": "knob" },
+        { "param": "Tension",  "widget": "knob" },
+        { "param": "Drip",     "widget": "knob" },
+        { "param": "Coupling", "widget": "knob" },
+        { "param": "Shake",    "widget": "knob" }
+      ]
+    }
+  ]
+}
