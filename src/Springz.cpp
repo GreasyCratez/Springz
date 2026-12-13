@@ -27,12 +27,13 @@
 //     tank switch or a sample-rate change happens in 16 KB slices while the wet is muted.
 //   * Parameters are read through NaN-safe accessors; input is sanitised; non-finite internal state is detected once
 //     per control block and healed (small state reset, delay memory cleared in slices); the output is guarded.
-//   * process() makes no host calls of its own, starts no threads, does no I/O and does not log.
+//   * process() makes no host calls of its own (except the short report after a preset pick, gc_preset_report.h), starts no threads, does no I/O and does not log.
 //
 // Parameter order is permanent (projects and the MPC Sample knob mapping refer to it by index):
 // append new parameters at the end only.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "dsp/math.h"
 #include "dsp/onepole.h"
 #include "dsp/svf.h"
@@ -172,7 +173,7 @@ public:
         i.name = "Springz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('G', 'c', 'S', 't');   // == "uid" in plugin.json (kept from Spring Tank)
-        i.version = 1300;
+        i.version = 14010;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;
@@ -922,4 +923,4 @@ private:
     bool scrapeArmed_ = false, scrapeUp_ = true; int scrapes_ = 0;
 };
 
-MPC_PLUGIN_ENTRY(Springz)
+GC_PLUGIN_ENTRY(Springz)

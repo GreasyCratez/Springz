@@ -183,6 +183,7 @@ Dub Kicker and Bent: Junkyard on a synthesised drum loop.
 
 ## Changes
 
+- 1.4.1 (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 - 1.4.0 (2026-12-08): the first three tanks have names: **Classic**, **Dense** and **Open** (were Type 4 / 8 / 9;
   same tanks, same indices). BENT: **Scrape** (a screwdriver dragged along the coils on the off-beats, the spring
   "zap") replaces Trem in slot 47; the amp tremolo is still there as the MATRIX page's AMP mod, which the two
