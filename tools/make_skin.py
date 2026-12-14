@@ -44,7 +44,6 @@ import bent_spec   # noqa: E402
 FONT_SEMI = os.path.join(HERE, "fonts", "BarlowSemiCondensed-SemiBold.ttf")
 FONT_MED = os.path.join(HERE, "fonts", "BarlowSemiCondensed-Medium.ttf")
 FONT_GEO = os.path.join(HERE, "fonts", "Montserrat-VF.ttf")
-FONT_SCRIPT = os.path.join(HERE, "fonts", "SedgwickAve-Regular.ttf")
 PRODUCT = "Springz"
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -153,6 +152,43 @@ def argb(rgb, a=255):
 
 def mix(c1, c2, t):
     return tuple(int(round(c1[i] + (c2[i] - c1[i]) * t)) for i in range(3))
+
+
+_GREASY = None
+
+
+LOGO_H = 32  # the Greasy.wtf logo's height between the footswitches
+
+
+def greasy_alpha(w=None, h=None):
+    """The Greasy.wtf logo (dripping Greasy script and the .wtf crate) as an L mask, w pixels wide or h tall. It comes
+    from greasy_wtf.png beside this file, so the panel shows through the crate's lattice."""
+    global _GREASY
+    if _GREASY is None:
+        _GREASY = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "greasy_wtf.png")).convert("L")
+    if h is None:
+        h = w * _GREASY.height / _GREASY.width
+    h = max(1, int(round(h)))
+    w = max(1, int(round(_GREASY.width * h / _GREASY.height)))
+    return _GREASY.resize((w, h), Image.LANCZOS)
+
+
+def greasy_mark(im, x, y, h, col, a=255, anchor="lt"):
+    """Our mark, the Greasy.wtf logo, h pixels tall in one ink col, laid on im (RGB or RGBA). anchor is two letters,
+    l/m/r then t/m/b, for the point x, y. Returns the box it took (x0, y0, w, h)."""
+    m = greasy_alpha(h=h)
+    w, h = m.size
+    if a < 255:
+        m = m.point(lambda v: v * a // 255)
+    x0 = int(round(x - {"l": 0, "m": w / 2, "r": w}[anchor[0]]))
+    y0 = int(round(y - {"t": 0, "m": h / 2, "b": h}[anchor[1]]))
+    if im.mode == "RGBA":
+        lay = Image.new("RGBA", (w, h), tuple(col[:3]) + (0,))
+        lay.putalpha(m)
+        im.alpha_composite(lay, (x0, y0))
+    else:
+        im.paste(tuple(col[:3]), (x0, y0, x0 + w, y0 + h), m)
+    return x0, y0, w, h
 
 
 def tracked(d, xy, text, fnt, fill, track=1.5, anchor="mm"):
@@ -779,15 +815,18 @@ def draw_face(im, widgets):
     im.alpha_composite(spring_window(cr), (ccx - cr, ccy - cr))
     d = ImageDraw.Draw(im, "RGBA")
     tracked(d, (cx_of(1) - 26, DCR_Y), "SPRING  REVERB  TANK", geo(12, 540), rgba(INK_SOFT), track=3.6)
-    # footswitch names by their LEDs, the line between the footswitches, the maker's signature in the middle
+    # footswitch names by their LEDs, the line between the footswitches, our Greasy.wtf logo in the middle
     lf = geo(14, 600)
     tracked(d, (cx_of(0) - 22, LED_Y), "BRIGHT", lf, rgba(INK), track=1.4, anchor="rm")
     tracked(d, (cx_of(2) + 22, LED_Y), "HOLD", lf, rgba(INK), track=1.4, anchor="lm")
-    for xa, xb in ((cx_of(0) + FS // 2 + 10, cx_of(1) - 70), (cx_of(1) + 70, cx_of(2) - FS // 2 - 10)):
+    gw = greasy_alpha(h=LOGO_H).width
+    half = gw / 2 + 12
+    for xa, xb in ((cx_of(0) + FS // 2 + 10, cx_of(1) - half), (cx_of(1) + half, cx_of(2) - FS // 2 - 10)):
         d.line([(xa, FS_Y), (xb, FS_Y)], fill=rgba(INK_SOFT), width=1)
         for xx in (xa, xb):
             d.ellipse([xx - 2, FS_Y - 2, xx + 2, FS_Y + 2], fill=rgba(INK_SOFT))
-    d.text((cx_of(1), FS_Y - 2), "GreasyCratez", font=font(FONT_SCRIPT, 25), fill=rgba(INK), anchor="mm")
+    greasy_mark(im, cx_of(1), FS_Y + 2, LOGO_H, INK, anchor="mm")
+    d = ImageDraw.Draw(im, "RGBA")
     # value pills (the MPC draws the value text on them)
     for wd in widgets:
         if wd["kind"] == "knob":
