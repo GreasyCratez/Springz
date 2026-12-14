@@ -44,7 +44,6 @@ import bent_spec   # noqa: E402
 FONT_SEMI = os.path.join(HERE, "fonts", "BarlowSemiCondensed-SemiBold.ttf")
 FONT_MED = os.path.join(HERE, "fonts", "BarlowSemiCondensed-Medium.ttf")
 FONT_GEO = os.path.join(HERE, "fonts", "Montserrat-VF.ttf")
-FONT_SCRIPT = os.path.join(HERE, "fonts", "SedgwickAve-Regular.ttf")
 PRODUCT = "Springz"
 
 # ------------------------------------------------------------------------------------------------------------------
@@ -153,6 +152,31 @@ def argb(rgb, a=255):
 
 def mix(c1, c2, t):
     return tuple(int(round(c1[i] + (c2[i] - c1[i]) * t)) for i in range(3))
+
+
+def crate_mark(im, x, y, s, col, a=255):
+    """Our mark's record crate, filled: two sleeves standing in a slatted crate with a hand hole. Top left at x, y; it
+    is 32 x 30 units of s pixels. Drawn at 4 x into a mask and laid on im (RGB or RGBA) in col."""
+    k = 4
+    u = s * k
+    w, h = int(32 * u) + k, int(30 * u) + k
+    m = Image.new("L", (w, h), 0)
+    md = ImageDraw.Draw(m)
+    md.rectangle([6 * u, 0, 26 * u, 6 * u], fill=255)                                     # the sleeves
+    md.rectangle([2 * u, 4 * u, 30 * u, 10 * u], fill=255)
+    md.rectangle([0, 9 * u, 32 * u, 30 * u], fill=255)                                     # the crate
+    for j in range(3):
+        md.rectangle([3 * u, (13 + j * 6) * u, 29 * u, (14.5 + j * 6) * u], fill=0)         # slats
+    md.rounded_rectangle([11 * u, 11 * u, 21 * u, 14 * u], radius=u, fill=0)              # hand hole
+    m = m.resize((max(1, w // k), max(1, h // k)), Image.LANCZOS)
+    m = m.point(lambda v: v * a // 255)
+    pos = (int(round(x)), int(round(y)))
+    if im.mode == "RGBA":
+        lay = Image.new("RGBA", m.size, tuple(col[:3]) + (0,))
+        lay.putalpha(m)
+        im.alpha_composite(lay, pos)
+    else:
+        im.paste(tuple(col[:3]), pos + (pos[0] + m.width, pos[1] + m.height), m)
 
 
 def tracked(d, xy, text, fnt, fill, track=1.5, anchor="mm"):
@@ -779,15 +803,22 @@ def draw_face(im, widgets):
     im.alpha_composite(spring_window(cr), (ccx - cr, ccy - cr))
     d = ImageDraw.Draw(im, "RGBA")
     tracked(d, (cx_of(1) - 26, DCR_Y), "SPRING  REVERB  TANK", geo(12, 540), rgba(INK_SOFT), track=3.6)
-    # footswitch names by their LEDs, the line between the footswitches, the maker's signature in the middle
+    # footswitch names by their LEDs, the line between the footswitches, our mark (crate and GREASYCRATEZ) in the middle
     lf = geo(14, 600)
     tracked(d, (cx_of(0) - 22, LED_Y), "BRIGHT", lf, rgba(INK), track=1.4, anchor="rm")
     tracked(d, (cx_of(2) + 22, LED_Y), "HOLD", lf, rgba(INK), track=1.4, anchor="lm")
-    for xa, xb in ((cx_of(0) + FS // 2 + 10, cx_of(1) - 70), (cx_of(1) + 70, cx_of(2) - FS // 2 - 10)):
+    mf, mtr, cs = geo(14, 650), 1.6, 0.6
+    mw = sum(d.textlength(ch, font=mf) for ch in "GREASYCRATEZ") + mtr * 11
+    cw = 32 * cs
+    mx0 = cx_of(1) - (cw + 8 + mw) / 2
+    half = (cw + 8 + mw) / 2 + 12
+    for xa, xb in ((cx_of(0) + FS // 2 + 10, cx_of(1) - half), (cx_of(1) + half, cx_of(2) - FS // 2 - 10)):
         d.line([(xa, FS_Y), (xb, FS_Y)], fill=rgba(INK_SOFT), width=1)
         for xx in (xa, xb):
             d.ellipse([xx - 2, FS_Y - 2, xx + 2, FS_Y + 2], fill=rgba(INK_SOFT))
-    d.text((cx_of(1), FS_Y - 2), "GreasyCratez", font=font(FONT_SCRIPT, 25), fill=rgba(INK), anchor="mm")
+    crate_mark(im, mx0, FS_Y - 15 * cs - 1, cs, INK)
+    d = ImageDraw.Draw(im, "RGBA")
+    tracked(d, (mx0 + cw + 8, FS_Y), "GREASYCRATEZ", mf, rgba(INK), track=mtr, anchor="lm")
     # value pills (the MPC draws the value text on them)
     for wd in widgets:
         if wd["kind"] == "knob":
