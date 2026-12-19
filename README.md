@@ -36,14 +36,13 @@ The BENT page needs a screen, so it is not available on the MPC Sample (Bend sta
 
 ## The pages
 
-Four function keys. Since 1.3.0 Springz wears the pedal look of the GreasyCratez pedal-style effects (MoodRing,
-Netherworld, Twinz, Vinylz): the pedal stands upright, and **every Q-Link bank is one vertical column, read top to
-bottom**, so the four Q-Links under your hand play the strip of the pedal you are looking at. Touch any control in a
-column and the Q-Links take that column.
+Four function keys. Since 1.5.0 the PEDAL page is a 3D pedal standing on a butcher-block desk: the 1.3.0 ivory face,
+path-traced, with a control deck beside it. **Every Q-Link bank is one vertical column, read top to bottom**, on the
+deck's four cards. Touch any control in a card and the Q-Links take that column.
 
 | Key | What is on it | Q-Link columns (top to bottom) |
 |---|---|---|
-| **PEDAL** | The pedal face (ivory, chocolate print): DWELL, TONE, SHAKE and the BRIGHT footswitch; MIX, DECAY and the 8-way TANK knob with the tank names round it; TENSION, DRIP, COUPLING and the HOLD footswitch. Beside it the OUTBOARD panel (what the pedal does not have on its face): Input, Duck, Width, Output, a window that draws the chosen tank's springs, SOFT CLIP and short notes. | Dwell · Tone · Shake · Bright / Mix · Decay · Tank / Tension · Drip · Coupling · Hold / Input · Duck · Width · Output |
+| **PEDAL** | The pedal (nine knobs, BRIGHT and HOLD footswitches with their lamps, all live) and the dark chocolate deck: the same controls with their values, INPUT, DUCK, WIDTH, OUTPUT, SOFT CLIP, a window that draws the chosen tank's springs and short notes. | Dwell · Tone · Shake · Bright / Mix · Decay · Tank / Tension · Drip · Coupling · Hold / Input · Duck · Width · Output |
 | **HIDDEN** | FILTER: Cutoff, Resonance, Blend, Stereo, PRE/POST, NOTCH/BP. LFO: Time, Rate, Wave and a wave picker. ENVELOPE: Attack, Release, Threshold, mode EF/AD/AR/CYC, follows IN/OUT. | Cutoff · Resonance · Blend · Stereo / Time · Rate · Wave / Attack · Release · Threshold |
 | **MATRIX** | Three mod slots and AMP, one column each: a source toggle (OFF / LFO / ENV), Depth, Target (AMP: an INPUT/OUTPUT toggle). | Source · Depth · Target, four times |
 | **BENT** | The circuit-bent board: Kick, Rattle, Finger, Pull, Howl, Scrape, Pulse and the BEND toggle (still in rows, like the older family BENT boards). | Kick · Rattle · Finger · Pull / Howl · Scrape · Pulse · Bend |
@@ -183,6 +182,9 @@ Dub Kicker and Bent: Junkyard on a synthesised drum loop.
 
 ## Changes
 
+- 1.5.0 (2026-12-18): look only. The PEDAL page is now a 3D pedal on a wooden desk with its control deck beside it;
+  HIDDEN and MATRIX lie on the same desk. Sound, parameters and Q-Links unchanged. Built and tested on the PC;
+  tested on the MPC Key 61 (MPC OS 3.11.0.12), 2026-12-19.
 - 1.4.1 (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 - 1.4.0 (2026-12-08): the first three tanks have names: **Classic**, **Dense** and **Open** (were Type 4 / 8 / 9;
   same tanks, same indices). BENT: **Scrape** (a screwdriver dragged along the coils on the off-beats, the spring

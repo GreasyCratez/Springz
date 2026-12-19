@@ -173,7 +173,7 @@ public:
         i.name = "Springz";
         i.vendor = "GreasyCratez";
         i.uniqueId = MPC_FOURCC('G', 'c', 'S', 't');   // == "uid" in plugin.json (kept from Spring Tank)
-        i.version = 14010;
+        i.version = 15000;
         i.isInstrument = false;
         i.numInputs = 2;
         i.numOutputs = 2;

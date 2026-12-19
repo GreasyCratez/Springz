@@ -150,6 +150,22 @@ It follows the family's calm look: one accent colour per surface and clean surfa
 - `make_skin.py` stops with an error if a touch area overlaps another, if a control runs off the page, if a
   Q-Link frame cuts a control, or if a Q-Link column's map and the column a control is drawn in disagree. The SDK validator then checks the frames' evenness (0 warnings).
 
+### 3D face (1.5.0, 2026-12-18)
+
+Skin only; BENT unchanged. Route: handbook `pedal-3d-process.md` and `desk-and-margins.md`.
+
+- `tools/face_geom.py` (positions), `face_paint.py` (the flat print: the 1.3.0 face, a little narrower so the pedal
+  stands upright), `render_pedal.py` (Blender 5.1: ivory flake enclosure, aluminium-and-cream knobs, chrome
+  footswitches, lamp bezels, a chrome window with a real little red spring, side jacks), `desk_wood.py` (copy of the
+  house asset). Checked-in results in `tools/chassis/`: `pedal.png`, `desk.png`, `anchors.json`, `face.png`.
+- Re-bake: `python tools/face_paint.py`, `python tools/desk_wood.py`, then
+  `blender -b -P tools/render_pedal.py` and again with `-- --desk`. The desk textures are not checked in.
+- Live on the pedal: the knob pointers (drawn in each cap's own perspective), the two footswitches and lamps. The deck
+  carries the four Q-Link columns with values, SOFT CLIP and the tank window; `Q-Links.json` is unchanged.
+- The pedal's printed value pills are gone (the deck shows the values). The mark now comes from `gc_mark`.
+- Touch areas are all at least 48 px (validator, SDK 1.2): HIDDEN keys 48 px tall, MATRIX source legends 48 px wide,
+  and BENT's three Pulse keys get a clear 4 px margin above and below (same look).
+
 ## 5. Crash hardening (1.2.0)
 
 The goal: nothing the MPC host may do (calls from two threads, odd sample rates, odd blocks, NaN parameters, state
